@@ -1,0 +1,26 @@
+{
+  "name": "bookcart-e2e",
+  "version": "1.0.0",
+  "description": "End-to-end test suite for BookCart online bookstore",
+  "scripts": {
+    "test": "playwright test",
+    "test:chromium": "playwright test --project=chromium",
+    "test:firefox": "playwright test --project=firefox",
+    "test:webkit": "playwright test --project=webkit",
+    "test:mobile": "playwright test --project='Mobile Chrome'",
+    "test:headed": "playwright test --headed --project=chromium",
+    "test:ui": "playwright test --ui",
+    "test:auth": "playwright test tests/auth",
+    "test:cart": "playwright test tests/cart",
+    "test:search": "playwright test tests/search",
+    "test:checkout": "playwright test tests/checkout",
+    "test:api": "playwright test tests/api",
+    "report": "playwright show-report",
+    "codegen": "playwright codegen https://bookcart.azurewebsites.net"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.44.0",
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0"
+  }
+}

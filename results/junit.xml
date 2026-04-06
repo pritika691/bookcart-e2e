@@ -1,0 +1,1711 @@
+<testsuites id="" name="" tests="27" failures="6" skipped="0" errors="13" time="540.9868940000001">
+<testsuite name="auth.setup.ts" timestamp="2026-04-06T11:59:08.298Z" hostname="setup" tests="1" failures="0" skipped="0" time="4.281" errors="0">
+<testcase name="save authenticated session to disk" classname="auth.setup.ts" time="4.281">
+<system-out>
+<![CDATA[Auth state saved!
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="auth.spec.ts" timestamp="2026-04-06T11:59:08.298Z" hostname="chromium" tests="10" failures="3" skipped="0" time="161.929" errors="5">
+<testcase name="Login › should display the login form" classname="auth.spec.ts" time="2.928">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\test-results\auth-Login-should-display-the-login-form-chromium\test-failed-1.png]]
+
+[[ATTACHMENT|..\test-results\auth-Login-should-display-the-login-form-chromium\video.webm]]
+
+[[ATTACHMENT|..\test-results\auth-Login-should-display-the-login-form-chromium\error-context.md]]
+
+[[ATTACHMENT|..\test-results\auth-Login-should-display-the-login-form-chromium-retry1\test-failed-1.png]]
+
+[[ATTACHMENT|..\test-results\auth-Login-should-display-the-login-form-chromium-retry1\video.webm]]
+
+[[ATTACHMENT|..\test-results\auth-Login-should-display-the-login-form-chromium-retry1\error-context.md]]
+
+[[ATTACHMENT|..\test-results\auth-Login-should-display-the-login-form-chromium-retry1\trace.zip]]
+]]>
+</system-out>
+<failure message="expect(locator).toBeVisible() failed" type="expect.toBeVisible">
+<![CDATA[  [chromium] › auth.spec.ts:22:7 › Login › should display the login form ───────────────────────────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('button', { name: /login/i })
+    Expected: visible
+    Error: strict mode violation: getByRole('button', { name: /login/i }) resolved to 2 elements:
+        1) <button tabindex="0" color="primary" mat-flat-button="" mattooltip="Login" cdk-describedby-host="ng-1" _ngcontent-ng-c1652302024="" mat-ripple-loader-uninitialized="" aria-describedby="cdk-describedby-message-ng-1-4" mat-ripple-loader-class-name="mat-mdc-button-ripple" class="mat-mdc-tooltip-trigger mdc-button mdc-button--unelevated mat-mdc-unelevated-button mat-primary mat-mdc-button-base ng-star-inserted link-active">…</button> aka locator('mat-toolbar-row').getByRole('button', { name: 'Login' })
+        2) <button color="primary" mat-raised-button="" mat-ripple-loader-uninitialized="" mat-ripple-loader-class-name="mat-mdc-button-ripple" class="mdc-button mdc-button--raised mat-mdc-raised-button mat-primary mat-mdc-button-base">…</button> aka locator('mat-card-actions').getByRole('button', { name: 'Login' })
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByRole('button', { name: /login/i })
+
+
+      23 |     await expect(page.getByPlaceholder('Username')).toBeVisible();
+      24 |     await expect(page.getByPlaceholder('Password')).toBeVisible();
+    > 25 |     await expect(page.getByRole('button', { name: /login/i })).toBeVisible();
+         |                                                                ^
+      26 |   });
+      27 |
+      28 |   test('should login successfully with valid credentials', async ({ loginPage }) => {
+        at C:\Users\priya\bookcart-e2e\tests\auth.spec.ts:25:64
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\auth-Login-should-display-the-login-form-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\test-results\auth-Login-should-display-the-login-form-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\auth-Login-should-display-the-login-form-chromium\error-context.md
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('button', { name: /login/i })
+    Expected: visible
+    Error: strict mode violation: getByRole('button', { name: /login/i }) resolved to 2 elements:
+        1) <button tabindex="0" color="primary" mat-flat-button="" mattooltip="Login" cdk-describedby-host="ng-1" _ngcontent-ng-c1652302024="" mat-ripple-loader-uninitialized="" aria-describedby="cdk-describedby-message-ng-1-4" mat-ripple-loader-class-name="mat-mdc-button-ripple" class="mat-mdc-tooltip-trigger mdc-button mdc-button--unelevated mat-mdc-unelevated-button mat-primary mat-mdc-button-base ng-star-inserted link-active">…</button> aka locator('mat-toolbar-row').getByRole('button', { name: 'Login' })
+        2) <button color="primary" mat-raised-button="" mat-ripple-loader-uninitialized="" mat-ripple-loader-class-name="mat-mdc-button-ripple" class="mdc-button mdc-button--raised mat-mdc-raised-button mat-primary mat-mdc-button-base">…</button> aka locator('mat-card-actions').getByRole('button', { name: 'Login' })
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByRole('button', { name: /login/i })
+
+
+      23 |     await expect(page.getByPlaceholder('Username')).toBeVisible();
+      24 |     await expect(page.getByPlaceholder('Password')).toBeVisible();
+    > 25 |     await expect(page.getByRole('button', { name: /login/i })).toBeVisible();
+         |                                                                ^
+      26 |   });
+      27 |
+      28 |   test('should login successfully with valid credentials', async ({ loginPage }) => {
+        at C:\Users\priya\bookcart-e2e\tests\auth.spec.ts:25:64
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\auth-Login-should-display-the-login-form-chromium-retry1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\test-results\auth-Login-should-display-the-login-form-chromium-retry1\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\auth-Login-should-display-the-login-form-chromium-retry1\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\test-results\auth-Login-should-display-the-login-form-chromium-retry1\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\test-results\auth-Login-should-display-the-login-form-chromium-retry1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+<testcase name="Login › should login successfully with valid credentials" classname="auth.spec.ts" time="2.202">
+</testcase>
+<testcase name="Login › should show an error / stay on login page with wrong password" classname="auth.spec.ts" time="1.903">
+</testcase>
+<testcase name="Login › should show an error when username is blank" classname="auth.spec.ts" time="2.779">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\test-results\auth-Login-should-show-an-error-when-username-is-blank-chromium\test-failed-1.png]]
+
+[[ATTACHMENT|..\test-results\auth-Login-should-show-an-error-when-username-is-blank-chromium\video.webm]]
+
+[[ATTACHMENT|..\test-results\auth-Login-should-show-an-error-when-username-is-blank-chromium\error-context.md]]
+
+[[ATTACHMENT|..\test-results\auth-Login-should-show-an-error-when-username-is-blank-chromium-retry1\test-failed-1.png]]
+
+[[ATTACHMENT|..\test-results\auth-Login-should-show-an-error-when-username-is-blank-chromium-retry1\video.webm]]
+
+[[ATTACHMENT|..\test-results\auth-Login-should-show-an-error-when-username-is-blank-chromium-retry1\error-context.md]]
+
+[[ATTACHMENT|..\test-results\auth-Login-should-show-an-error-when-username-is-blank-chromium-retry1\trace.zip]]
+]]>
+</system-out>
+<error message="locator.click: Error: strict mode violation: getByRole(&apos;button&apos;, { name: /login/i }) resolved to 2 elements:" type="Error">
+<![CDATA[  [chromium] › auth.spec.ts:42:7 › Login › should show an error when username is blank ─────────────
+
+    Error: locator.click: Error: strict mode violation: getByRole('button', { name: /login/i }) resolved to 2 elements:
+        1) <button tabindex="0" color="primary" mat-flat-button="" mattooltip="Login" cdk-describedby-host="ng-1" _ngcontent-ng-c1652302024="" mat-ripple-loader-uninitialized="" aria-describedby="cdk-describedby-message-ng-1-4" mat-ripple-loader-class-name="mat-mdc-button-ripple" class="mat-mdc-tooltip-trigger mdc-button mdc-button--unelevated mat-mdc-unelevated-button mat-primary mat-mdc-button-base ng-star-inserted link-active">…</button> aka locator('mat-toolbar-row').getByRole('button', { name: 'Login' })
+        2) <button color="primary" mat-raised-button="" mat-ripple-loader-uninitialized="" mat-ripple-loader-class-name="mat-mdc-button-ripple" class="mdc-button mdc-button--raised mat-mdc-raised-button mat-primary mat-mdc-button-base">…</button> aka locator('mat-card-actions').getByRole('button', { name: 'Login' })
+
+    Call log:
+      - waiting for getByRole('button', { name: /login/i })
+
+
+      42 |   test('should show an error when username is blank', async ({ page }) => {
+      43 |     await page.getByPlaceholder('Password').fill('somepassword');
+    > 44 |     await page.getByRole('button', { name: /login/i }).click();
+         |                                                        ^
+      45 |     // Username field should show a validation error
+      46 |     await expect(page.locator('mat-error').first()).toBeVisible();
+      47 |   });
+        at C:\Users\priya\bookcart-e2e\tests\auth.spec.ts:44:56
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\auth-Login-should-show-an-error-when-username-is-blank-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\test-results\auth-Login-should-show-an-error-when-username-is-blank-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\auth-Login-should-show-an-error-when-username-is-blank-chromium\error-context.md
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: locator.click: Error: strict mode violation: getByRole('button', { name: /login/i }) resolved to 2 elements:
+        1) <button tabindex="0" color="primary" mat-flat-button="" mattooltip="Login" cdk-describedby-host="ng-1" _ngcontent-ng-c1652302024="" mat-ripple-loader-uninitialized="" aria-describedby="cdk-describedby-message-ng-1-4" mat-ripple-loader-class-name="mat-mdc-button-ripple" class="mat-mdc-tooltip-trigger mdc-button mdc-button--unelevated mat-mdc-unelevated-button mat-primary mat-mdc-button-base ng-star-inserted link-active">…</button> aka locator('mat-toolbar-row').getByRole('button', { name: 'Login' })
+        2) <button color="primary" mat-raised-button="" mat-ripple-loader-uninitialized="" mat-ripple-loader-class-name="mat-mdc-button-ripple" class="mdc-button mdc-button--raised mat-mdc-raised-button mat-primary mat-mdc-button-base">…</button> aka locator('mat-card-actions').getByRole('button', { name: 'Login' })
+
+    Call log:
+      - waiting for getByRole('button', { name: /login/i })
+
+
+      42 |   test('should show an error when username is blank', async ({ page }) => {
+      43 |     await page.getByPlaceholder('Password').fill('somepassword');
+    > 44 |     await page.getByRole('button', { name: /login/i }).click();
+         |                                                        ^
+      45 |     // Username field should show a validation error
+      46 |     await expect(page.locator('mat-error').first()).toBeVisible();
+      47 |   });
+        at C:\Users\priya\bookcart-e2e\tests\auth.spec.ts:44:56
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\auth-Login-should-show-an-error-when-username-is-blank-chromium-retry1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\test-results\auth-Login-should-show-an-error-when-username-is-blank-chromium-retry1\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\auth-Login-should-show-an-error-when-username-is-blank-chromium-retry1\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\test-results\auth-Login-should-show-an-error-when-username-is-blank-chromium-retry1\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\test-results\auth-Login-should-show-an-error-when-username-is-blank-chromium-retry1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+<testcase name="Login › should navigate to register page via link" classname="auth.spec.ts" time="34.278">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\test-results\auth-Login-should-navigate-to-register-page-via-link-chromium\test-failed-1.png]]
+
+[[ATTACHMENT|..\test-results\auth-Login-should-navigate-to-register-page-via-link-chromium\video.webm]]
+
+[[ATTACHMENT|..\test-results\auth-Login-should-navigate-to-register-page-via-link-chromium\error-context.md]]
+
+[[ATTACHMENT|..\test-results\auth-Login-should-navigate-to-register-page-via-link-chromium-retry1\test-failed-1.png]]
+
+[[ATTACHMENT|..\test-results\auth-Login-should-navigate-to-register-page-via-link-chromium-retry1\video.webm]]
+
+[[ATTACHMENT|..\test-results\auth-Login-should-navigate-to-register-page-via-link-chromium-retry1\error-context.md]]
+
+[[ATTACHMENT|..\test-results\auth-Login-should-navigate-to-register-page-via-link-chromium-retry1\trace.zip]]
+]]>
+</system-out>
+<error message="locator.click: Timeout 15000ms exceeded." type="TimeoutError">
+<![CDATA[  [chromium] › auth.spec.ts:49:7 › Login › should navigate to register page via link ───────────────
+
+    TimeoutError: locator.click: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for getByRole('link', { name: /register/i })
+
+
+      48 |
+      49 |   test('should navigate to register page via link', async ({ page }) => {
+    > 50 |     await page.getByRole('link', { name: /register/i }).click();
+         |                                                         ^
+      51 |     await expect(page).toHaveURL(/register/);
+      52 |   });
+      53 | });
+        at C:\Users\priya\bookcart-e2e\tests\auth.spec.ts:50:57
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\auth-Login-should-navigate-to-register-page-via-link-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\test-results\auth-Login-should-navigate-to-register-page-via-link-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\auth-Login-should-navigate-to-register-page-via-link-chromium\error-context.md
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    TimeoutError: locator.click: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for getByRole('link', { name: /register/i })
+
+
+      48 |
+      49 |   test('should navigate to register page via link', async ({ page }) => {
+    > 50 |     await page.getByRole('link', { name: /register/i }).click();
+         |                                                         ^
+      51 |     await expect(page).toHaveURL(/register/);
+      52 |   });
+      53 | });
+        at C:\Users\priya\bookcart-e2e\tests\auth.spec.ts:50:57
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\auth-Login-should-navigate-to-register-page-via-link-chromium-retry1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\test-results\auth-Login-should-navigate-to-register-page-via-link-chromium-retry1\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\auth-Login-should-navigate-to-register-page-via-link-chromium-retry1\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\test-results\auth-Login-should-navigate-to-register-page-via-link-chromium-retry1\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\test-results\auth-Login-should-navigate-to-register-page-via-link-chromium-retry1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+<testcase name="Logout › should logout and redirect to home" classname="auth.spec.ts" time="5.251">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\test-results\auth-Logout-should-logout-and-redirect-to-home-chromium\test-failed-1.png]]
+
+[[ATTACHMENT|..\test-results\auth-Logout-should-logout-and-redirect-to-home-chromium\video.webm]]
+
+[[ATTACHMENT|..\test-results\auth-Logout-should-logout-and-redirect-to-home-chromium\error-context.md]]
+
+[[ATTACHMENT|..\test-results\auth-Logout-should-logout-and-redirect-to-home-chromium-retry1\test-failed-1.png]]
+
+[[ATTACHMENT|..\test-results\auth-Logout-should-logout-and-redirect-to-home-chromium-retry1\video.webm]]
+
+[[ATTACHMENT|..\test-results\auth-Logout-should-logout-and-redirect-to-home-chromium-retry1\error-context.md]]
+
+[[ATTACHMENT|..\test-results\auth-Logout-should-logout-and-redirect-to-home-chromium-retry1\trace.zip]]
+]]>
+</system-out>
+<failure message="expect(locator).toBeVisible() failed" type="expect.toBeVisible">
+<![CDATA[  [chromium] › auth.spec.ts:56:7 › Logout › should logout and redirect to home ─────────────────────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('button', { name: /login/i })
+    Expected: visible
+    Error: strict mode violation: getByRole('button', { name: /login/i }) resolved to 2 elements:
+        1) <button tabindex="0" color="primary" mat-flat-button="" mattooltip="Login" cdk-describedby-host="ng-1" _ngcontent-ng-c1652302024="" mat-ripple-loader-uninitialized="" aria-describedby="cdk-describedby-message-ng-1-5" mat-ripple-loader-class-name="mat-mdc-button-ripple" class="mat-mdc-tooltip-trigger mdc-button mdc-button--unelevated mat-mdc-unelevated-button mat-primary mat-mdc-button-base ng-star-inserted link-active">…</button> aka locator('mat-toolbar-row').getByRole('button', { name: 'Login' })
+        2) <button color="primary" mat-raised-button="" mat-ripple-loader-uninitialized="" mat-ripple-loader-class-name="mat-mdc-button-ripple" class="mdc-button mdc-button--raised mat-mdc-raised-button mat-primary mat-mdc-button-base">…</button> aka locator('mat-card-actions').getByRole('button', { name: 'Login' })
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByRole('button', { name: /login/i })
+
+
+      65 |
+      66 |     // Should no longer see the account icon, login button reappears
+    > 67 |     await expect(page.getByRole('button', { name: /login/i })).toBeVisible();
+         |                                                                ^
+      68 |   });
+      69 | });
+      70 |
+        at C:\Users\priya\bookcart-e2e\tests\auth.spec.ts:67:64
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\auth-Logout-should-logout-and-redirect-to-home-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\test-results\auth-Logout-should-logout-and-redirect-to-home-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\auth-Logout-should-logout-and-redirect-to-home-chromium\error-context.md
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('button', { name: /login/i })
+    Expected: visible
+    Error: strict mode violation: getByRole('button', { name: /login/i }) resolved to 2 elements:
+        1) <button tabindex="0" color="primary" mat-flat-button="" mattooltip="Login" cdk-describedby-host="ng-1" _ngcontent-ng-c1652302024="" mat-ripple-loader-uninitialized="" aria-describedby="cdk-describedby-message-ng-1-5" mat-ripple-loader-class-name="mat-mdc-button-ripple" class="mat-mdc-tooltip-trigger mdc-button mdc-button--unelevated mat-mdc-unelevated-button mat-primary mat-mdc-button-base ng-star-inserted link-active">…</button> aka locator('mat-toolbar-row').getByRole('button', { name: 'Login' })
+        2) <button color="primary" mat-raised-button="" mat-ripple-loader-uninitialized="" mat-ripple-loader-class-name="mat-mdc-button-ripple" class="mdc-button mdc-button--raised mat-mdc-raised-button mat-primary mat-mdc-button-base">…</button> aka locator('mat-card-actions').getByRole('button', { name: 'Login' })
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByRole('button', { name: /login/i })
+
+
+      65 |
+      66 |     // Should no longer see the account icon, login button reappears
+    > 67 |     await expect(page.getByRole('button', { name: /login/i })).toBeVisible();
+         |                                                                ^
+      68 |   });
+      69 | });
+      70 |
+        at C:\Users\priya\bookcart-e2e\tests\auth.spec.ts:67:64
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\auth-Logout-should-logout-and-redirect-to-home-chromium-retry1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\test-results\auth-Logout-should-logout-and-redirect-to-home-chromium-retry1\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\auth-Logout-should-logout-and-redirect-to-home-chromium-retry1\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\test-results\auth-Logout-should-logout-and-redirect-to-home-chromium-retry1\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\test-results\auth-Logout-should-logout-and-redirect-to-home-chromium-retry1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+<testcase name="Registration › should display the registration form" classname="auth.spec.ts" time="13.337">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\test-results\auth-Registration-should-display-the-registration-form-chromium\test-failed-1.png]]
+
+[[ATTACHMENT|..\test-results\auth-Registration-should-display-the-registration-form-chromium\video.webm]]
+
+[[ATTACHMENT|..\test-results\auth-Registration-should-display-the-registration-form-chromium\error-context.md]]
+
+[[ATTACHMENT|..\test-results\auth-Registration-should-display-the-registration-form-chromium-retry1\test-failed-1.png]]
+
+[[ATTACHMENT|..\test-results\auth-Registration-should-display-the-registration-form-chromium-retry1\video.webm]]
+
+[[ATTACHMENT|..\test-results\auth-Registration-should-display-the-registration-form-chromium-retry1\error-context.md]]
+
+[[ATTACHMENT|..\test-results\auth-Registration-should-display-the-registration-form-chromium-retry1\trace.zip]]
+]]>
+</system-out>
+<failure message="expect(locator).toBeVisible() failed" type="expect.toBeVisible">
+<![CDATA[  [chromium] › auth.spec.ts:77:7 › Registration › should display the registration form ─────────────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByPlaceholder('Username')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByPlaceholder('Username')
+
+
+      78 |     await expect(page.getByPlaceholder('First Name')).toBeVisible();
+      79 |     await expect(page.getByPlaceholder('Last Name')).toBeVisible();
+    > 80 |     await expect(page.getByPlaceholder('Username')).toBeVisible();
+         |                                                     ^
+      81 |     await expect(page.getByPlaceholder('Password')).toBeVisible();
+      82 |   });
+      83 |
+        at C:\Users\priya\bookcart-e2e\tests\auth.spec.ts:80:53
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\auth-Registration-should-display-the-registration-form-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\test-results\auth-Registration-should-display-the-registration-form-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\auth-Registration-should-display-the-registration-form-chromium\error-context.md
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByPlaceholder('Username')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByPlaceholder('Username')
+
+
+      78 |     await expect(page.getByPlaceholder('First Name')).toBeVisible();
+      79 |     await expect(page.getByPlaceholder('Last Name')).toBeVisible();
+    > 80 |     await expect(page.getByPlaceholder('Username')).toBeVisible();
+         |                                                     ^
+      81 |     await expect(page.getByPlaceholder('Password')).toBeVisible();
+      82 |   });
+      83 |
+        at C:\Users\priya\bookcart-e2e\tests\auth.spec.ts:80:53
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\auth-Registration-should-display-the-registration-form-chromium-retry1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\test-results\auth-Registration-should-display-the-registration-form-chromium-retry1\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\auth-Registration-should-display-the-registration-form-chromium-retry1\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\test-results\auth-Registration-should-display-the-registration-form-chromium-retry1\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\test-results\auth-Registration-should-display-the-registration-form-chromium-retry1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+<testcase name="Registration › should register a new user successfully" classname="auth.spec.ts" time="33.06">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\test-results\auth-Registration-should-register-a-new-user-successfully-chromium\test-failed-1.png]]
+
+[[ATTACHMENT|..\test-results\auth-Registration-should-register-a-new-user-successfully-chromium\video.webm]]
+
+[[ATTACHMENT|..\test-results\auth-Registration-should-register-a-new-user-successfully-chromium\error-context.md]]
+
+[[ATTACHMENT|..\test-results\auth-Registration-should-register-a-new-user-successfully-chromium-retry1\test-failed-1.png]]
+
+[[ATTACHMENT|..\test-results\auth-Registration-should-register-a-new-user-successfully-chromium-retry1\video.webm]]
+
+[[ATTACHMENT|..\test-results\auth-Registration-should-register-a-new-user-successfully-chromium-retry1\error-context.md]]
+
+[[ATTACHMENT|..\test-results\auth-Registration-should-register-a-new-user-successfully-chromium-retry1\trace.zip]]
+]]>
+</system-out>
+<error message="locator.fill: Timeout 15000ms exceeded." type="TimeoutError">
+<![CDATA[  [chromium] › auth.spec.ts:84:7 › Registration › should register a new user successfully ──────────
+
+    TimeoutError: locator.fill: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for getByPlaceholder('Username')
+
+
+       at ..\pages\RegisterPage.ts:40
+
+      38 |     await this.firstNameInput.fill(userData.firstName);
+      39 |     await this.lastNameInput.fill(userData.lastName);
+    > 40 |     await this.usernameInput.fill(userData.username);
+         |                              ^
+      41 |
+      42 |     // Select gender from mat-select dropdown
+      43 |     await this.genderSelect.click();
+        at RegisterPage.fillRegistrationForm (C:\Users\priya\bookcart-e2e\pages\RegisterPage.ts:40:30)
+        at C:\Users\priya\bookcart-e2e\tests\auth.spec.ts:89:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\auth-Registration-should-register-a-new-user-successfully-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\test-results\auth-Registration-should-register-a-new-user-successfully-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\auth-Registration-should-register-a-new-user-successfully-chromium\error-context.md
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    TimeoutError: locator.fill: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for getByPlaceholder('Username')
+
+
+       at ..\pages\RegisterPage.ts:40
+
+      38 |     await this.firstNameInput.fill(userData.firstName);
+      39 |     await this.lastNameInput.fill(userData.lastName);
+    > 40 |     await this.usernameInput.fill(userData.username);
+         |                              ^
+      41 |
+      42 |     // Select gender from mat-select dropdown
+      43 |     await this.genderSelect.click();
+        at RegisterPage.fillRegistrationForm (C:\Users\priya\bookcart-e2e\pages\RegisterPage.ts:40:30)
+        at C:\Users\priya\bookcart-e2e\tests\auth.spec.ts:89:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\auth-Registration-should-register-a-new-user-successfully-chromium-retry1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\test-results\auth-Registration-should-register-a-new-user-successfully-chromium-retry1\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\auth-Registration-should-register-a-new-user-successfully-chromium-retry1\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\test-results\auth-Registration-should-register-a-new-user-successfully-chromium-retry1\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\test-results\auth-Registration-should-register-a-new-user-successfully-chromium-retry1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+<testcase name="Registration › should show validation error when passwords do not match" classname="auth.spec.ts" time="33.043">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\test-results\auth-Registration-should-s-27b7b-when-passwords-do-not-match-chromium\test-failed-1.png]]
+
+[[ATTACHMENT|..\test-results\auth-Registration-should-s-27b7b-when-passwords-do-not-match-chromium\video.webm]]
+
+[[ATTACHMENT|..\test-results\auth-Registration-should-s-27b7b-when-passwords-do-not-match-chromium\error-context.md]]
+
+[[ATTACHMENT|..\test-results\auth-Registration-should-s-27b7b-when-passwords-do-not-match-chromium-retry1\test-failed-1.png]]
+
+[[ATTACHMENT|..\test-results\auth-Registration-should-s-27b7b-when-passwords-do-not-match-chromium-retry1\video.webm]]
+
+[[ATTACHMENT|..\test-results\auth-Registration-should-s-27b7b-when-passwords-do-not-match-chromium-retry1\error-context.md]]
+
+[[ATTACHMENT|..\test-results\auth-Registration-should-s-27b7b-when-passwords-do-not-match-chromium-retry1\trace.zip]]
+]]>
+</system-out>
+<error message="locator.fill: Timeout 15000ms exceeded." type="TimeoutError">
+<![CDATA[  [chromium] › auth.spec.ts:94:7 › Registration › should show validation error when passwords do not match 
+
+    TimeoutError: locator.fill: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for getByPlaceholder('Username')
+
+
+       95 |     await page.getByPlaceholder('First Name').fill('Test');
+       96 |     await page.getByPlaceholder('Last Name').fill('User');
+    >  97 |     await page.getByPlaceholder('Username').fill(`mismatch_${Date.now()}`);
+          |                                             ^
+       98 |     // Select gender
+       99 |     await page.locator('mat-select').first().click();
+      100 |     await page.getByRole('option', { name: /male/i }).first().click();
+        at C:\Users\priya\bookcart-e2e\tests\auth.spec.ts:97:45
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\auth-Registration-should-s-27b7b-when-passwords-do-not-match-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\test-results\auth-Registration-should-s-27b7b-when-passwords-do-not-match-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\auth-Registration-should-s-27b7b-when-passwords-do-not-match-chromium\error-context.md
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    TimeoutError: locator.fill: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for getByPlaceholder('Username')
+
+
+       95 |     await page.getByPlaceholder('First Name').fill('Test');
+       96 |     await page.getByPlaceholder('Last Name').fill('User');
+    >  97 |     await page.getByPlaceholder('Username').fill(`mismatch_${Date.now()}`);
+          |                                             ^
+       98 |     // Select gender
+       99 |     await page.locator('mat-select').first().click();
+      100 |     await page.getByRole('option', { name: /male/i }).first().click();
+        at C:\Users\priya\bookcart-e2e\tests\auth.spec.ts:97:45
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\auth-Registration-should-s-27b7b-when-passwords-do-not-match-chromium-retry1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\test-results\auth-Registration-should-s-27b7b-when-passwords-do-not-match-chromium-retry1\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\auth-Registration-should-s-27b7b-when-passwords-do-not-match-chromium-retry1\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\test-results\auth-Registration-should-s-27b7b-when-passwords-do-not-match-chromium-retry1\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\test-results\auth-Registration-should-s-27b7b-when-passwords-do-not-match-chromium-retry1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+<testcase name="Registration › should show error when registering with an existing username" classname="auth.spec.ts" time="33.148">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\test-results\auth-Registration-should-s-68204-g-with-an-existing-username-chromium\test-failed-1.png]]
+
+[[ATTACHMENT|..\test-results\auth-Registration-should-s-68204-g-with-an-existing-username-chromium\video.webm]]
+
+[[ATTACHMENT|..\test-results\auth-Registration-should-s-68204-g-with-an-existing-username-chromium\error-context.md]]
+
+[[ATTACHMENT|..\test-results\auth-Registration-should-s-68204-g-with-an-existing-username-chromium-retry1\test-failed-1.png]]
+
+[[ATTACHMENT|..\test-results\auth-Registration-should-s-68204-g-with-an-existing-username-chromium-retry1\video.webm]]
+
+[[ATTACHMENT|..\test-results\auth-Registration-should-s-68204-g-with-an-existing-username-chromium-retry1\error-context.md]]
+
+[[ATTACHMENT|..\test-results\auth-Registration-should-s-68204-g-with-an-existing-username-chromium-retry1\trace.zip]]
+]]>
+</system-out>
+<error message="locator.fill: Timeout 15000ms exceeded." type="TimeoutError">
+<![CDATA[  [chromium] › auth.spec.ts:108:7 › Registration › should show error when registering with an existing username 
+
+    TimeoutError: locator.fill: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for getByPlaceholder('Username')
+
+
+       at ..\pages\RegisterPage.ts:40
+
+      38 |     await this.firstNameInput.fill(userData.firstName);
+      39 |     await this.lastNameInput.fill(userData.lastName);
+    > 40 |     await this.usernameInput.fill(userData.username);
+         |                              ^
+      41 |
+      42 |     // Select gender from mat-select dropdown
+      43 |     await this.genderSelect.click();
+        at RegisterPage.fillRegistrationForm (C:\Users\priya\bookcart-e2e\pages\RegisterPage.ts:40:30)
+        at C:\Users\priya\bookcart-e2e\tests\auth.spec.ts:113:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\auth-Registration-should-s-68204-g-with-an-existing-username-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\test-results\auth-Registration-should-s-68204-g-with-an-existing-username-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\auth-Registration-should-s-68204-g-with-an-existing-username-chromium\error-context.md
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    TimeoutError: locator.fill: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for getByPlaceholder('Username')
+
+
+       at ..\pages\RegisterPage.ts:40
+
+      38 |     await this.firstNameInput.fill(userData.firstName);
+      39 |     await this.lastNameInput.fill(userData.lastName);
+    > 40 |     await this.usernameInput.fill(userData.username);
+         |                              ^
+      41 |
+      42 |     // Select gender from mat-select dropdown
+      43 |     await this.genderSelect.click();
+        at RegisterPage.fillRegistrationForm (C:\Users\priya\bookcart-e2e\pages\RegisterPage.ts:40:30)
+        at C:\Users\priya\bookcart-e2e\tests\auth.spec.ts:113:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\auth-Registration-should-s-68204-g-with-an-existing-username-chromium-retry1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\test-results\auth-Registration-should-s-68204-g-with-an-existing-username-chromium-retry1\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\auth-Registration-should-s-68204-g-with-an-existing-username-chromium-retry1\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\test-results\auth-Registration-should-s-68204-g-with-an-existing-username-chromium-retry1\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\test-results\auth-Registration-should-s-68204-g-with-an-existing-username-chromium-retry1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+</testsuite>
+<testsuite name="cart.spec.ts" timestamp="2026-04-06T11:59:08.298Z" hostname="chromium" tests="6" failures="0" skipped="0" time="224.242" errors="6">
+<testcase name="Shopping Cart › should add a book to the cart and update the badge" classname="cart.spec.ts" time="37.509">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\test-results\cart-Shopping-Cart-should--6a32d-e-cart-and-update-the-badge-chromium\test-failed-1.png]]
+
+[[ATTACHMENT|..\test-results\cart-Shopping-Cart-should--6a32d-e-cart-and-update-the-badge-chromium\video.webm]]
+
+[[ATTACHMENT|..\test-results\cart-Shopping-Cart-should--6a32d-e-cart-and-update-the-badge-chromium\error-context.md]]
+
+[[ATTACHMENT|..\test-results\cart-Shopping-Cart-should--6a32d-e-cart-and-update-the-badge-chromium-retry1\test-failed-1.png]]
+
+[[ATTACHMENT|..\test-results\cart-Shopping-Cart-should--6a32d-e-cart-and-update-the-badge-chromium-retry1\video.webm]]
+
+[[ATTACHMENT|..\test-results\cart-Shopping-Cart-should--6a32d-e-cart-and-update-the-badge-chromium-retry1\error-context.md]]
+
+[[ATTACHMENT|..\test-results\cart-Shopping-Cart-should--6a32d-e-cart-and-update-the-badge-chromium-retry1\trace.zip]]
+]]>
+</system-out>
+<error message="locator.click: Timeout 15000ms exceeded." type="TimeoutError">
+<![CDATA[  [chromium] › cart.spec.ts:16:7 › Shopping Cart › should add a book to the cart and update the badge 
+
+    TimeoutError: locator.click: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for locator('mat-card, app-book-card').first().getByRole('button', { name: /add to cart/i })
+
+
+       at ..\pages\HomePage.ts:36
+
+      34 |     const title = (await titleEl.textContent()) ?? 'Unknown';
+      35 |     const addBtn = firstCard.getByRole('button', { name: /add to cart/i });
+    > 36 |     await addBtn.click();
+         |                  ^
+      37 |     await this.waitForPageReady();
+      38 |     return title.trim();
+      39 |   }
+        at HomePage.addFirstBookToCart (C:\Users\priya\bookcart-e2e\pages\HomePage.ts:36:18)
+        at C:\Users\priya\bookcart-e2e\tests\cart.spec.ts:18:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\cart-Shopping-Cart-should--6a32d-e-cart-and-update-the-badge-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\test-results\cart-Shopping-Cart-should--6a32d-e-cart-and-update-the-badge-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\cart-Shopping-Cart-should--6a32d-e-cart-and-update-the-badge-chromium\error-context.md
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    TimeoutError: locator.click: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for locator('mat-card, app-book-card').first().getByRole('button', { name: /add to cart/i })
+
+
+       at ..\pages\HomePage.ts:36
+
+      34 |     const title = (await titleEl.textContent()) ?? 'Unknown';
+      35 |     const addBtn = firstCard.getByRole('button', { name: /add to cart/i });
+    > 36 |     await addBtn.click();
+         |                  ^
+      37 |     await this.waitForPageReady();
+      38 |     return title.trim();
+      39 |   }
+        at HomePage.addFirstBookToCart (C:\Users\priya\bookcart-e2e\pages\HomePage.ts:36:18)
+        at C:\Users\priya\bookcart-e2e\tests\cart.spec.ts:18:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\cart-Shopping-Cart-should--6a32d-e-cart-and-update-the-badge-chromium-retry1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\test-results\cart-Shopping-Cart-should--6a32d-e-cart-and-update-the-badge-chromium-retry1\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\cart-Shopping-Cart-should--6a32d-e-cart-and-update-the-badge-chromium-retry1\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\test-results\cart-Shopping-Cart-should--6a32d-e-cart-and-update-the-badge-chromium-retry1\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\test-results\cart-Shopping-Cart-should--6a32d-e-cart-and-update-the-badge-chromium-retry1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+<testcase name="Shopping Cart › should display added book in the cart page" classname="cart.spec.ts" time="37.198">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\test-results\cart-Shopping-Cart-should--88f28-added-book-in-the-cart-page-chromium\test-failed-1.png]]
+
+[[ATTACHMENT|..\test-results\cart-Shopping-Cart-should--88f28-added-book-in-the-cart-page-chromium\video.webm]]
+
+[[ATTACHMENT|..\test-results\cart-Shopping-Cart-should--88f28-added-book-in-the-cart-page-chromium\error-context.md]]
+
+[[ATTACHMENT|..\test-results\cart-Shopping-Cart-should--88f28-added-book-in-the-cart-page-chromium-retry1\test-failed-1.png]]
+
+[[ATTACHMENT|..\test-results\cart-Shopping-Cart-should--88f28-added-book-in-the-cart-page-chromium-retry1\video.webm]]
+
+[[ATTACHMENT|..\test-results\cart-Shopping-Cart-should--88f28-added-book-in-the-cart-page-chromium-retry1\error-context.md]]
+
+[[ATTACHMENT|..\test-results\cart-Shopping-Cart-should--88f28-added-book-in-the-cart-page-chromium-retry1\trace.zip]]
+]]>
+</system-out>
+<error message="locator.click: Timeout 15000ms exceeded." type="TimeoutError">
+<![CDATA[  [chromium] › cart.spec.ts:23:7 › Shopping Cart › should display added book in the cart page ──────
+
+    TimeoutError: locator.click: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for locator('mat-card, app-book-card').first().getByRole('button', { name: /add to cart/i })
+
+
+       at ..\pages\HomePage.ts:36
+
+      34 |     const title = (await titleEl.textContent()) ?? 'Unknown';
+      35 |     const addBtn = firstCard.getByRole('button', { name: /add to cart/i });
+    > 36 |     await addBtn.click();
+         |                  ^
+      37 |     await this.waitForPageReady();
+      38 |     return title.trim();
+      39 |   }
+        at HomePage.addFirstBookToCart (C:\Users\priya\bookcart-e2e\pages\HomePage.ts:36:18)
+        at C:\Users\priya\bookcart-e2e\tests\cart.spec.ts:24:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\cart-Shopping-Cart-should--88f28-added-book-in-the-cart-page-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\test-results\cart-Shopping-Cart-should--88f28-added-book-in-the-cart-page-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\cart-Shopping-Cart-should--88f28-added-book-in-the-cart-page-chromium\error-context.md
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    TimeoutError: locator.click: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for locator('mat-card, app-book-card').first().getByRole('button', { name: /add to cart/i })
+
+
+       at ..\pages\HomePage.ts:36
+
+      34 |     const title = (await titleEl.textContent()) ?? 'Unknown';
+      35 |     const addBtn = firstCard.getByRole('button', { name: /add to cart/i });
+    > 36 |     await addBtn.click();
+         |                  ^
+      37 |     await this.waitForPageReady();
+      38 |     return title.trim();
+      39 |   }
+        at HomePage.addFirstBookToCart (C:\Users\priya\bookcart-e2e\pages\HomePage.ts:36:18)
+        at C:\Users\priya\bookcart-e2e\tests\cart.spec.ts:24:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\cart-Shopping-Cart-should--88f28-added-book-in-the-cart-page-chromium-retry1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\test-results\cart-Shopping-Cart-should--88f28-added-book-in-the-cart-page-chromium-retry1\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\cart-Shopping-Cart-should--88f28-added-book-in-the-cart-page-chromium-retry1\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\test-results\cart-Shopping-Cart-should--88f28-added-book-in-the-cart-page-chromium-retry1\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\test-results\cart-Shopping-Cart-should--88f28-added-book-in-the-cart-page-chromium-retry1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+<testcase name="Shopping Cart › should add multiple books and show them all in the cart" classname="cart.spec.ts" time="37.54">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\test-results\cart-Shopping-Cart-should--386ff-d-show-them-all-in-the-cart-chromium\test-failed-1.png]]
+
+[[ATTACHMENT|..\test-results\cart-Shopping-Cart-should--386ff-d-show-them-all-in-the-cart-chromium\video.webm]]
+
+[[ATTACHMENT|..\test-results\cart-Shopping-Cart-should--386ff-d-show-them-all-in-the-cart-chromium\error-context.md]]
+
+[[ATTACHMENT|..\test-results\cart-Shopping-Cart-should--386ff-d-show-them-all-in-the-cart-chromium-retry1\test-failed-1.png]]
+
+[[ATTACHMENT|..\test-results\cart-Shopping-Cart-should--386ff-d-show-them-all-in-the-cart-chromium-retry1\video.webm]]
+
+[[ATTACHMENT|..\test-results\cart-Shopping-Cart-should--386ff-d-show-them-all-in-the-cart-chromium-retry1\error-context.md]]
+
+[[ATTACHMENT|..\test-results\cart-Shopping-Cart-should--386ff-d-show-them-all-in-the-cart-chromium-retry1\trace.zip]]
+]]>
+</system-out>
+<error message="locator.click: Timeout 15000ms exceeded." type="TimeoutError">
+<![CDATA[  [chromium] › cart.spec.ts:30:7 › Shopping Cart › should add multiple books and show them all in the cart 
+
+    TimeoutError: locator.click: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for locator('mat-card, app-book-card').first().getByRole('button', { name: /add to cart/i })
+
+
+       at ..\pages\HomePage.ts:47
+
+      45 |     const titleEl = card.locator('mat-card-title').first();
+      46 |     const title = (await titleEl.textContent()) ?? 'Unknown';
+    > 47 |     await card.getByRole('button', { name: /add to cart/i }).click();
+         |                                                              ^
+      48 |     await this.waitForPageReady();
+      49 |     return title.trim();
+      50 |   }
+        at HomePage.addBookAtIndexToCart (C:\Users\priya\bookcart-e2e\pages\HomePage.ts:47:62)
+        at C:\Users\priya\bookcart-e2e\tests\cart.spec.ts:31:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\cart-Shopping-Cart-should--386ff-d-show-them-all-in-the-cart-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\test-results\cart-Shopping-Cart-should--386ff-d-show-them-all-in-the-cart-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\cart-Shopping-Cart-should--386ff-d-show-them-all-in-the-cart-chromium\error-context.md
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    TimeoutError: locator.click: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for locator('mat-card, app-book-card').first().getByRole('button', { name: /add to cart/i })
+
+
+       at ..\pages\HomePage.ts:47
+
+      45 |     const titleEl = card.locator('mat-card-title').first();
+      46 |     const title = (await titleEl.textContent()) ?? 'Unknown';
+    > 47 |     await card.getByRole('button', { name: /add to cart/i }).click();
+         |                                                              ^
+      48 |     await this.waitForPageReady();
+      49 |     return title.trim();
+      50 |   }
+        at HomePage.addBookAtIndexToCart (C:\Users\priya\bookcart-e2e\pages\HomePage.ts:47:62)
+        at C:\Users\priya\bookcart-e2e\tests\cart.spec.ts:31:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\cart-Shopping-Cart-should--386ff-d-show-them-all-in-the-cart-chromium-retry1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\test-results\cart-Shopping-Cart-should--386ff-d-show-them-all-in-the-cart-chromium-retry1\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\cart-Shopping-Cart-should--386ff-d-show-them-all-in-the-cart-chromium-retry1\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\test-results\cart-Shopping-Cart-should--386ff-d-show-them-all-in-the-cart-chromium-retry1\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\test-results\cart-Shopping-Cart-should--386ff-d-show-them-all-in-the-cart-chromium-retry1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+<testcase name="Shopping Cart › should remove an item from the cart" classname="cart.spec.ts" time="37.345">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\test-results\cart-Shopping-Cart-should-remove-an-item-from-the-cart-chromium\test-failed-1.png]]
+
+[[ATTACHMENT|..\test-results\cart-Shopping-Cart-should-remove-an-item-from-the-cart-chromium\video.webm]]
+
+[[ATTACHMENT|..\test-results\cart-Shopping-Cart-should-remove-an-item-from-the-cart-chromium\error-context.md]]
+
+[[ATTACHMENT|..\test-results\cart-Shopping-Cart-should-remove-an-item-from-the-cart-chromium-retry1\test-failed-1.png]]
+
+[[ATTACHMENT|..\test-results\cart-Shopping-Cart-should-remove-an-item-from-the-cart-chromium-retry1\video.webm]]
+
+[[ATTACHMENT|..\test-results\cart-Shopping-Cart-should-remove-an-item-from-the-cart-chromium-retry1\error-context.md]]
+
+[[ATTACHMENT|..\test-results\cart-Shopping-Cart-should-remove-an-item-from-the-cart-chromium-retry1\trace.zip]]
+]]>
+</system-out>
+<error message="locator.click: Timeout 15000ms exceeded." type="TimeoutError">
+<![CDATA[  [chromium] › cart.spec.ts:38:7 › Shopping Cart › should remove an item from the cart ─────────────
+
+    TimeoutError: locator.click: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for locator('mat-card, app-book-card').first().getByRole('button', { name: /add to cart/i })
+
+
+       at ..\pages\HomePage.ts:36
+
+      34 |     const title = (await titleEl.textContent()) ?? 'Unknown';
+      35 |     const addBtn = firstCard.getByRole('button', { name: /add to cart/i });
+    > 36 |     await addBtn.click();
+         |                  ^
+      37 |     await this.waitForPageReady();
+      38 |     return title.trim();
+      39 |   }
+        at HomePage.addFirstBookToCart (C:\Users\priya\bookcart-e2e\pages\HomePage.ts:36:18)
+        at C:\Users\priya\bookcart-e2e\tests\cart.spec.ts:39:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\cart-Shopping-Cart-should-remove-an-item-from-the-cart-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\test-results\cart-Shopping-Cart-should-remove-an-item-from-the-cart-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\cart-Shopping-Cart-should-remove-an-item-from-the-cart-chromium\error-context.md
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    TimeoutError: locator.click: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for locator('mat-card, app-book-card').first().getByRole('button', { name: /add to cart/i })
+
+
+       at ..\pages\HomePage.ts:36
+
+      34 |     const title = (await titleEl.textContent()) ?? 'Unknown';
+      35 |     const addBtn = firstCard.getByRole('button', { name: /add to cart/i });
+    > 36 |     await addBtn.click();
+         |                  ^
+      37 |     await this.waitForPageReady();
+      38 |     return title.trim();
+      39 |   }
+        at HomePage.addFirstBookToCart (C:\Users\priya\bookcart-e2e\pages\HomePage.ts:36:18)
+        at C:\Users\priya\bookcart-e2e\tests\cart.spec.ts:39:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\cart-Shopping-Cart-should-remove-an-item-from-the-cart-chromium-retry1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\test-results\cart-Shopping-Cart-should-remove-an-item-from-the-cart-chromium-retry1\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\cart-Shopping-Cart-should-remove-an-item-from-the-cart-chromium-retry1\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\test-results\cart-Shopping-Cart-should-remove-an-item-from-the-cart-chromium-retry1\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\test-results\cart-Shopping-Cart-should-remove-an-item-from-the-cart-chromium-retry1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+<testcase name="Shopping Cart › should show an empty cart state after removing all items" classname="cart.spec.ts" time="37.338">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\test-results\cart-Shopping-Cart-should--49f7c-te-after-removing-all-items-chromium\test-failed-1.png]]
+
+[[ATTACHMENT|..\test-results\cart-Shopping-Cart-should--49f7c-te-after-removing-all-items-chromium\video.webm]]
+
+[[ATTACHMENT|..\test-results\cart-Shopping-Cart-should--49f7c-te-after-removing-all-items-chromium\error-context.md]]
+
+[[ATTACHMENT|..\test-results\cart-Shopping-Cart-should--49f7c-te-after-removing-all-items-chromium-retry1\test-failed-1.png]]
+
+[[ATTACHMENT|..\test-results\cart-Shopping-Cart-should--49f7c-te-after-removing-all-items-chromium-retry1\video.webm]]
+
+[[ATTACHMENT|..\test-results\cart-Shopping-Cart-should--49f7c-te-after-removing-all-items-chromium-retry1\error-context.md]]
+
+[[ATTACHMENT|..\test-results\cart-Shopping-Cart-should--49f7c-te-after-removing-all-items-chromium-retry1\trace.zip]]
+]]>
+</system-out>
+<error message="locator.click: Timeout 15000ms exceeded." type="TimeoutError">
+<![CDATA[  [chromium] › cart.spec.ts:48:7 › Shopping Cart › should show an empty cart state after removing all items 
+
+    TimeoutError: locator.click: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for locator('mat-card, app-book-card').first().getByRole('button', { name: /add to cart/i })
+
+
+       at ..\pages\HomePage.ts:36
+
+      34 |     const title = (await titleEl.textContent()) ?? 'Unknown';
+      35 |     const addBtn = firstCard.getByRole('button', { name: /add to cart/i });
+    > 36 |     await addBtn.click();
+         |                  ^
+      37 |     await this.waitForPageReady();
+      38 |     return title.trim();
+      39 |   }
+        at HomePage.addFirstBookToCart (C:\Users\priya\bookcart-e2e\pages\HomePage.ts:36:18)
+        at C:\Users\priya\bookcart-e2e\tests\cart.spec.ts:49:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\cart-Shopping-Cart-should--49f7c-te-after-removing-all-items-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\test-results\cart-Shopping-Cart-should--49f7c-te-after-removing-all-items-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\cart-Shopping-Cart-should--49f7c-te-after-removing-all-items-chromium\error-context.md
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    TimeoutError: locator.click: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for locator('mat-card, app-book-card').first().getByRole('button', { name: /add to cart/i })
+
+
+       at ..\pages\HomePage.ts:36
+
+      34 |     const title = (await titleEl.textContent()) ?? 'Unknown';
+      35 |     const addBtn = firstCard.getByRole('button', { name: /add to cart/i });
+    > 36 |     await addBtn.click();
+         |                  ^
+      37 |     await this.waitForPageReady();
+      38 |     return title.trim();
+      39 |   }
+        at HomePage.addFirstBookToCart (C:\Users\priya\bookcart-e2e\pages\HomePage.ts:36:18)
+        at C:\Users\priya\bookcart-e2e\tests\cart.spec.ts:49:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\cart-Shopping-Cart-should--49f7c-te-after-removing-all-items-chromium-retry1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\test-results\cart-Shopping-Cart-should--49f7c-te-after-removing-all-items-chromium-retry1\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\cart-Shopping-Cart-should--49f7c-te-after-removing-all-items-chromium-retry1\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\test-results\cart-Shopping-Cart-should--49f7c-te-after-removing-all-items-chromium-retry1\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\test-results\cart-Shopping-Cart-should--49f7c-te-after-removing-all-items-chromium-retry1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+<testcase name="Shopping Cart › checkout button should be visible when cart has items" classname="cart.spec.ts" time="37.312">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\test-results\cart-Shopping-Cart-checkou-ee29c-visible-when-cart-has-items-chromium\test-failed-1.png]]
+
+[[ATTACHMENT|..\test-results\cart-Shopping-Cart-checkou-ee29c-visible-when-cart-has-items-chromium\video.webm]]
+
+[[ATTACHMENT|..\test-results\cart-Shopping-Cart-checkou-ee29c-visible-when-cart-has-items-chromium\error-context.md]]
+
+[[ATTACHMENT|..\test-results\cart-Shopping-Cart-checkou-ee29c-visible-when-cart-has-items-chromium-retry1\test-failed-1.png]]
+
+[[ATTACHMENT|..\test-results\cart-Shopping-Cart-checkou-ee29c-visible-when-cart-has-items-chromium-retry1\video.webm]]
+
+[[ATTACHMENT|..\test-results\cart-Shopping-Cart-checkou-ee29c-visible-when-cart-has-items-chromium-retry1\error-context.md]]
+
+[[ATTACHMENT|..\test-results\cart-Shopping-Cart-checkou-ee29c-visible-when-cart-has-items-chromium-retry1\trace.zip]]
+]]>
+</system-out>
+<error message="locator.click: Timeout 15000ms exceeded." type="TimeoutError">
+<![CDATA[  [chromium] › cart.spec.ts:55:7 › Shopping Cart › checkout button should be visible when cart has items 
+
+    TimeoutError: locator.click: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for locator('mat-card, app-book-card').first().getByRole('button', { name: /add to cart/i })
+
+
+       at ..\pages\HomePage.ts:36
+
+      34 |     const title = (await titleEl.textContent()) ?? 'Unknown';
+      35 |     const addBtn = firstCard.getByRole('button', { name: /add to cart/i });
+    > 36 |     await addBtn.click();
+         |                  ^
+      37 |     await this.waitForPageReady();
+      38 |     return title.trim();
+      39 |   }
+        at HomePage.addFirstBookToCart (C:\Users\priya\bookcart-e2e\pages\HomePage.ts:36:18)
+        at C:\Users\priya\bookcart-e2e\tests\cart.spec.ts:56:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\cart-Shopping-Cart-checkou-ee29c-visible-when-cart-has-items-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\test-results\cart-Shopping-Cart-checkou-ee29c-visible-when-cart-has-items-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\cart-Shopping-Cart-checkou-ee29c-visible-when-cart-has-items-chromium\error-context.md
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    TimeoutError: locator.click: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for locator('mat-card, app-book-card').first().getByRole('button', { name: /add to cart/i })
+
+
+       at ..\pages\HomePage.ts:36
+
+      34 |     const title = (await titleEl.textContent()) ?? 'Unknown';
+      35 |     const addBtn = firstCard.getByRole('button', { name: /add to cart/i });
+    > 36 |     await addBtn.click();
+         |                  ^
+      37 |     await this.waitForPageReady();
+      38 |     return title.trim();
+      39 |   }
+        at HomePage.addFirstBookToCart (C:\Users\priya\bookcart-e2e\pages\HomePage.ts:36:18)
+        at C:\Users\priya\bookcart-e2e\tests\cart.spec.ts:56:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\cart-Shopping-Cart-checkou-ee29c-visible-when-cart-has-items-chromium-retry1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\test-results\cart-Shopping-Cart-checkou-ee29c-visible-when-cart-has-items-chromium-retry1\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\cart-Shopping-Cart-checkou-ee29c-visible-when-cart-has-items-chromium-retry1\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\test-results\cart-Shopping-Cart-checkou-ee29c-visible-when-cart-has-items-chromium-retry1\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\test-results\cart-Shopping-Cart-checkou-ee29c-visible-when-cart-has-items-chromium-retry1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+</testsuite>
+<testsuite name="checkout.spec.ts" timestamp="2026-04-06T11:59:08.298Z" hostname="chromium" tests="3" failures="0" skipped="0" time="75.951" errors="2">
+<testcase name="Checkout › should redirect to login when not logged in" classname="checkout.spec.ts" time="1.357">
+</testcase>
+<testcase name="Checkout › should navigate to cart after adding a book" classname="checkout.spec.ts" time="37.131">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\test-results\checkout-Checkout-should-n-dfbf3-to-cart-after-adding-a-book-chromium\test-failed-1.png]]
+
+[[ATTACHMENT|..\test-results\checkout-Checkout-should-n-dfbf3-to-cart-after-adding-a-book-chromium\video.webm]]
+
+[[ATTACHMENT|..\test-results\checkout-Checkout-should-n-dfbf3-to-cart-after-adding-a-book-chromium\error-context.md]]
+
+[[ATTACHMENT|..\test-results\checkout-Checkout-should-n-dfbf3-to-cart-after-adding-a-book-chromium-retry1\test-failed-1.png]]
+
+[[ATTACHMENT|..\test-results\checkout-Checkout-should-n-dfbf3-to-cart-after-adding-a-book-chromium-retry1\video.webm]]
+
+[[ATTACHMENT|..\test-results\checkout-Checkout-should-n-dfbf3-to-cart-after-adding-a-book-chromium-retry1\error-context.md]]
+
+[[ATTACHMENT|..\test-results\checkout-Checkout-should-n-dfbf3-to-cart-after-adding-a-book-chromium-retry1\trace.zip]]
+]]>
+</system-out>
+<error message="locator.click: Timeout 15000ms exceeded." type="TimeoutError">
+<![CDATA[  [chromium] › checkout.spec.ts:20:7 › Checkout › should navigate to cart after adding a book ──────
+
+    TimeoutError: locator.click: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for locator('mat-card, app-book-card').first().getByRole('button', { name: /add to cart/i })
+
+
+       at ..\pages\HomePage.ts:36
+
+      34 |     const title = (await titleEl.textContent()) ?? 'Unknown';
+      35 |     const addBtn = firstCard.getByRole('button', { name: /add to cart/i });
+    > 36 |     await addBtn.click();
+         |                  ^
+      37 |     await this.waitForPageReady();
+      38 |     return title.trim();
+      39 |   }
+        at HomePage.addFirstBookToCart (C:\Users\priya\bookcart-e2e\pages\HomePage.ts:36:18)
+        at loginAndAddBook (C:\Users\priya\bookcart-e2e\tests\checkout.spec.ts:9:3)
+        at C:\Users\priya\bookcart-e2e\tests\checkout.spec.ts:21:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\checkout-Checkout-should-n-dfbf3-to-cart-after-adding-a-book-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\test-results\checkout-Checkout-should-n-dfbf3-to-cart-after-adding-a-book-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\checkout-Checkout-should-n-dfbf3-to-cart-after-adding-a-book-chromium\error-context.md
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    TimeoutError: locator.click: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for locator('mat-card, app-book-card').first().getByRole('button', { name: /add to cart/i })
+
+
+       at ..\pages\HomePage.ts:36
+
+      34 |     const title = (await titleEl.textContent()) ?? 'Unknown';
+      35 |     const addBtn = firstCard.getByRole('button', { name: /add to cart/i });
+    > 36 |     await addBtn.click();
+         |                  ^
+      37 |     await this.waitForPageReady();
+      38 |     return title.trim();
+      39 |   }
+        at HomePage.addFirstBookToCart (C:\Users\priya\bookcart-e2e\pages\HomePage.ts:36:18)
+        at loginAndAddBook (C:\Users\priya\bookcart-e2e\tests\checkout.spec.ts:9:3)
+        at C:\Users\priya\bookcart-e2e\tests\checkout.spec.ts:21:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\checkout-Checkout-should-n-dfbf3-to-cart-after-adding-a-book-chromium-retry1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\test-results\checkout-Checkout-should-n-dfbf3-to-cart-after-adding-a-book-chromium-retry1\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\checkout-Checkout-should-n-dfbf3-to-cart-after-adding-a-book-chromium-retry1\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\test-results\checkout-Checkout-should-n-dfbf3-to-cart-after-adding-a-book-chromium-retry1\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\test-results\checkout-Checkout-should-n-dfbf3-to-cart-after-adding-a-book-chromium-retry1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+<testcase name="Checkout › should reach the checkout page from the cart" classname="checkout.spec.ts" time="37.463">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\test-results\checkout-Checkout-should-r-60cae-checkout-page-from-the-cart-chromium\test-failed-1.png]]
+
+[[ATTACHMENT|..\test-results\checkout-Checkout-should-r-60cae-checkout-page-from-the-cart-chromium\video.webm]]
+
+[[ATTACHMENT|..\test-results\checkout-Checkout-should-r-60cae-checkout-page-from-the-cart-chromium\error-context.md]]
+
+[[ATTACHMENT|..\test-results\checkout-Checkout-should-r-60cae-checkout-page-from-the-cart-chromium-retry1\test-failed-1.png]]
+
+[[ATTACHMENT|..\test-results\checkout-Checkout-should-r-60cae-checkout-page-from-the-cart-chromium-retry1\video.webm]]
+
+[[ATTACHMENT|..\test-results\checkout-Checkout-should-r-60cae-checkout-page-from-the-cart-chromium-retry1\error-context.md]]
+
+[[ATTACHMENT|..\test-results\checkout-Checkout-should-r-60cae-checkout-page-from-the-cart-chromium-retry1\trace.zip]]
+]]>
+</system-out>
+<error message="locator.click: Timeout 15000ms exceeded." type="TimeoutError">
+<![CDATA[  [chromium] › checkout.spec.ts:27:7 › Checkout › should reach the checkout page from the cart ─────
+
+    TimeoutError: locator.click: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for locator('mat-card, app-book-card').first().getByRole('button', { name: /add to cart/i })
+
+
+       at ..\pages\HomePage.ts:36
+
+      34 |     const title = (await titleEl.textContent()) ?? 'Unknown';
+      35 |     const addBtn = firstCard.getByRole('button', { name: /add to cart/i });
+    > 36 |     await addBtn.click();
+         |                  ^
+      37 |     await this.waitForPageReady();
+      38 |     return title.trim();
+      39 |   }
+        at HomePage.addFirstBookToCart (C:\Users\priya\bookcart-e2e\pages\HomePage.ts:36:18)
+        at loginAndAddBook (C:\Users\priya\bookcart-e2e\tests\checkout.spec.ts:9:3)
+        at C:\Users\priya\bookcart-e2e\tests\checkout.spec.ts:28:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\checkout-Checkout-should-r-60cae-checkout-page-from-the-cart-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\test-results\checkout-Checkout-should-r-60cae-checkout-page-from-the-cart-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\checkout-Checkout-should-r-60cae-checkout-page-from-the-cart-chromium\error-context.md
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    TimeoutError: locator.click: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for locator('mat-card, app-book-card').first().getByRole('button', { name: /add to cart/i })
+
+
+       at ..\pages\HomePage.ts:36
+
+      34 |     const title = (await titleEl.textContent()) ?? 'Unknown';
+      35 |     const addBtn = firstCard.getByRole('button', { name: /add to cart/i });
+    > 36 |     await addBtn.click();
+         |                  ^
+      37 |     await this.waitForPageReady();
+      38 |     return title.trim();
+      39 |   }
+        at HomePage.addFirstBookToCart (C:\Users\priya\bookcart-e2e\pages\HomePage.ts:36:18)
+        at loginAndAddBook (C:\Users\priya\bookcart-e2e\tests\checkout.spec.ts:9:3)
+        at C:\Users\priya\bookcart-e2e\tests\checkout.spec.ts:28:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\checkout-Checkout-should-r-60cae-checkout-page-from-the-cart-chromium-retry1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\test-results\checkout-Checkout-should-r-60cae-checkout-page-from-the-cart-chromium-retry1\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\checkout-Checkout-should-r-60cae-checkout-page-from-the-cart-chromium-retry1\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\test-results\checkout-Checkout-should-r-60cae-checkout-page-from-the-cart-chromium-retry1\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\test-results\checkout-Checkout-should-r-60cae-checkout-page-from-the-cart-chromium-retry1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+</testsuite>
+<testsuite name="search.spec.ts" timestamp="2026-04-06T11:59:08.298Z" hostname="chromium" tests="7" failures="3" skipped="0" time="39.886" errors="0">
+<testcase name="Product Search › home page should display a grid of books" classname="search.spec.ts" time="1.476">
+</testcase>
+<testcase name="Product Search › should return results for a valid search term" classname="search.spec.ts" time="12.894">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\test-results\search-Product-Search-shou-57e37-lts-for-a-valid-search-term-chromium\test-failed-1.png]]
+
+[[ATTACHMENT|..\test-results\search-Product-Search-shou-57e37-lts-for-a-valid-search-term-chromium\video.webm]]
+
+[[ATTACHMENT|..\test-results\search-Product-Search-shou-57e37-lts-for-a-valid-search-term-chromium\error-context.md]]
+
+[[ATTACHMENT|..\test-results\search-Product-Search-shou-57e37-lts-for-a-valid-search-term-chromium-retry1\test-failed-1.png]]
+
+[[ATTACHMENT|..\test-results\search-Product-Search-shou-57e37-lts-for-a-valid-search-term-chromium-retry1\video.webm]]
+
+[[ATTACHMENT|..\test-results\search-Product-Search-shou-57e37-lts-for-a-valid-search-term-chromium-retry1\error-context.md]]
+
+[[ATTACHMENT|..\test-results\search-Product-Search-shou-57e37-lts-for-a-valid-search-term-chromium-retry1\trace.zip]]
+]]>
+</system-out>
+<failure message="expect(page).toHaveURL(expected) failed" type="expect.toHaveURL">
+<![CDATA[  [chromium] › search.spec.ts:26:7 › Product Search › should return results for a valid search term 
+
+    Error: expect(page).toHaveURL(expected) failed
+
+    Expected pattern: /Harry/i
+    Received string:  "https://bookcart.azurewebsites.net/"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toHaveURL" with timeout 5000ms
+        9 × unexpected value "https://bookcart.azurewebsites.net/"
+
+
+      27 |     await searchPage.searchViaNav(SEARCH_TERMS.valid);
+      28 |     // URL should reflect search term
+    > 29 |     await expect(page).toHaveURL(new RegExp(SEARCH_TERMS.valid, 'i'));
+         |                        ^
+      30 |     await searchPage.assertResultsContainText(SEARCH_TERMS.valid);
+      31 |   });
+      32 |
+        at C:\Users\priya\bookcart-e2e\tests\search.spec.ts:29:24
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\search-Product-Search-shou-57e37-lts-for-a-valid-search-term-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\test-results\search-Product-Search-shou-57e37-lts-for-a-valid-search-term-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\search-Product-Search-shou-57e37-lts-for-a-valid-search-term-chromium\error-context.md
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: expect(page).toHaveURL(expected) failed
+
+    Expected pattern: /Harry/i
+    Received string:  "https://bookcart.azurewebsites.net/"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toHaveURL" with timeout 5000ms
+        9 × unexpected value "https://bookcart.azurewebsites.net/"
+
+
+      27 |     await searchPage.searchViaNav(SEARCH_TERMS.valid);
+      28 |     // URL should reflect search term
+    > 29 |     await expect(page).toHaveURL(new RegExp(SEARCH_TERMS.valid, 'i'));
+         |                        ^
+      30 |     await searchPage.assertResultsContainText(SEARCH_TERMS.valid);
+      31 |   });
+      32 |
+        at C:\Users\priya\bookcart-e2e\tests\search.spec.ts:29:24
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\search-Product-Search-shou-57e37-lts-for-a-valid-search-term-chromium-retry1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\test-results\search-Product-Search-shou-57e37-lts-for-a-valid-search-term-chromium-retry1\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\search-Product-Search-shou-57e37-lts-for-a-valid-search-term-chromium-retry1\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\test-results\search-Product-Search-shou-57e37-lts-for-a-valid-search-term-chromium-retry1\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\test-results\search-Product-Search-shou-57e37-lts-for-a-valid-search-term-chromium-retry1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+<testcase name="Product Search › should show no/empty results for an unknown search term" classname="search.spec.ts" time="4.541">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\test-results\search-Product-Search-shou-9b4b7--for-an-unknown-search-term-chromium\test-failed-1.png]]
+
+[[ATTACHMENT|..\test-results\search-Product-Search-shou-9b4b7--for-an-unknown-search-term-chromium\video.webm]]
+
+[[ATTACHMENT|..\test-results\search-Product-Search-shou-9b4b7--for-an-unknown-search-term-chromium\error-context.md]]
+
+[[ATTACHMENT|..\test-results\search-Product-Search-shou-9b4b7--for-an-unknown-search-term-chromium-retry1\test-failed-1.png]]
+
+[[ATTACHMENT|..\test-results\search-Product-Search-shou-9b4b7--for-an-unknown-search-term-chromium-retry1\video.webm]]
+
+[[ATTACHMENT|..\test-results\search-Product-Search-shou-9b4b7--for-an-unknown-search-term-chromium-retry1\error-context.md]]
+
+[[ATTACHMENT|..\test-results\search-Product-Search-shou-9b4b7--for-an-unknown-search-term-chromium-retry1\trace.zip]]
+]]>
+</system-out>
+<failure message="expect(received).toBe(expected) // Object.is equality" type="expect.toBe">
+<![CDATA[  [chromium] › search.spec.ts:33:7 › Product Search › should show no/empty results for an unknown search term 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 1
+
+      38 |     await searchPage.searchViaNav(SEARCH_TERMS.noResults);
+      39 |     const count = await searchPage.getResultCount();
+    > 40 |     expect(count).toBe(0);
+         |                   ^
+      41 |   });
+      42 |
+      43 |   test('should update results when search term changes', async ({ searchPage, page }) => {
+        at C:\Users\priya\bookcart-e2e\tests\search.spec.ts:40:19
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\search-Product-Search-shou-9b4b7--for-an-unknown-search-term-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\test-results\search-Product-Search-shou-9b4b7--for-an-unknown-search-term-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\search-Product-Search-shou-9b4b7--for-an-unknown-search-term-chromium\error-context.md
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 1
+
+      38 |     await searchPage.searchViaNav(SEARCH_TERMS.noResults);
+      39 |     const count = await searchPage.getResultCount();
+    > 40 |     expect(count).toBe(0);
+         |                   ^
+      41 |   });
+      42 |
+      43 |   test('should update results when search term changes', async ({ searchPage, page }) => {
+        at C:\Users\priya\bookcart-e2e\tests\search.spec.ts:40:19
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\search-Product-Search-shou-9b4b7--for-an-unknown-search-term-chromium-retry1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\test-results\search-Product-Search-shou-9b4b7--for-an-unknown-search-term-chromium-retry1\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\search-Product-Search-shou-9b4b7--for-an-unknown-search-term-chromium-retry1\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\test-results\search-Product-Search-shou-9b4b7--for-an-unknown-search-term-chromium-retry1\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\test-results\search-Product-Search-shou-9b4b7--for-an-unknown-search-term-chromium-retry1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+<testcase name="Product Search › should update results when search term changes" classname="search.spec.ts" time="2.811">
+</testcase>
+<testcase name="Product Search › should open book detail page when a card is clicked" classname="search.spec.ts" time="14.88">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\test-results\search-Product-Search-shou-16607-page-when-a-card-is-clicked-chromium\test-failed-1.png]]
+
+[[ATTACHMENT|..\test-results\search-Product-Search-shou-16607-page-when-a-card-is-clicked-chromium\video.webm]]
+
+[[ATTACHMENT|..\test-results\search-Product-Search-shou-16607-page-when-a-card-is-clicked-chromium\error-context.md]]
+
+[[ATTACHMENT|..\test-results\search-Product-Search-shou-16607-page-when-a-card-is-clicked-chromium-retry1\test-failed-1.png]]
+
+[[ATTACHMENT|..\test-results\search-Product-Search-shou-16607-page-when-a-card-is-clicked-chromium-retry1\video.webm]]
+
+[[ATTACHMENT|..\test-results\search-Product-Search-shou-16607-page-when-a-card-is-clicked-chromium-retry1\error-context.md]]
+
+[[ATTACHMENT|..\test-results\search-Product-Search-shou-16607-page-when-a-card-is-clicked-chromium-retry1\trace.zip]]
+]]>
+</system-out>
+<failure message="expect(page).not.toHaveURL(expected) failed" type="expect.not.toHaveURL">
+<![CDATA[  [chromium] › search.spec.ts:58:7 › Product Search › should open book detail page when a card is clicked 
+
+    Error: expect(page).not.toHaveURL(expected) failed
+
+    Expected pattern: not /^https:\/\/bookcart\.azurewebsites\.net\/$/
+    Received string: "https://bookcart.azurewebsites.net/"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "not toHaveURL" with timeout 5000ms
+        9 × unexpected value "https://bookcart.azurewebsites.net/"
+
+
+      66 |
+      67 |     // Should navigate away from home (detail URL varies by app)
+    > 68 |     await expect(page).not.toHaveURL(/^https:\/\/bookcart\.azurewebsites\.net\/$/);
+         |                            ^
+      69 |     // The book title should appear on the detail page
+      70 |     if (titleText) {
+      71 |       await expect(
+        at C:\Users\priya\bookcart-e2e\tests\search.spec.ts:68:28
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\search-Product-Search-shou-16607-page-when-a-card-is-clicked-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\test-results\search-Product-Search-shou-16607-page-when-a-card-is-clicked-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\search-Product-Search-shou-16607-page-when-a-card-is-clicked-chromium\error-context.md
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: expect(page).not.toHaveURL(expected) failed
+
+    Expected pattern: not /^https:\/\/bookcart\.azurewebsites\.net\/$/
+    Received string: "https://bookcart.azurewebsites.net/"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "not toHaveURL" with timeout 5000ms
+        9 × unexpected value "https://bookcart.azurewebsites.net/"
+
+
+      66 |
+      67 |     // Should navigate away from home (detail URL varies by app)
+    > 68 |     await expect(page).not.toHaveURL(/^https:\/\/bookcart\.azurewebsites\.net\/$/);
+         |                            ^
+      69 |     // The book title should appear on the detail page
+      70 |     if (titleText) {
+      71 |       await expect(
+        at C:\Users\priya\bookcart-e2e\tests\search.spec.ts:68:28
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\search-Product-Search-shou-16607-page-when-a-card-is-clicked-chromium-retry1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\test-results\search-Product-Search-shou-16607-page-when-a-card-is-clicked-chromium-retry1\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\search-Product-Search-shou-16607-page-when-a-card-is-clicked-chromium-retry1\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\test-results\search-Product-Search-shou-16607-page-when-a-card-is-clicked-chromium-retry1\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\test-results\search-Product-Search-shou-16607-page-when-a-card-is-clicked-chromium-retry1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+<testcase name="Category Navigation › should filter books when a category is selected" classname="search.spec.ts" time="1.387">
+</testcase>
+<testcase name="Category Navigation › should show all books after clearing a category filter" classname="search.spec.ts" time="1.897">
+</testcase>
+</testsuite>
+</testsuites>

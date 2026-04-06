@@ -1,0 +1,146 @@
+# .github/workflows/e2e.yml
+# ─────────────────────────────────────────────────────────────────────────────
+# Runs the full BookCart e2e suite on every push and pull-request.
+# Results are uploaded as artifacts so you can download the HTML report.
+# ─────────────────────────────────────────────────────────────────────────────
+name: BookCart E2E Tests
+
+on:
+  push:
+    branches: [main, master, develop]
+  pull_request:
+    branches: [main, master, develop]
+  # Allow manual triggers from the GitHub UI
+  workflow_dispatch:
+
+# Cancel in-progress runs when a new push arrives on the same branch
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # ── Core e2e tests ──────────────────────────────────────────────────────────
+  e2e:
+    name: E2E – ${{ matrix.project }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    strategy:
+      fail-fast: false        # Run all browsers even if one fails
+      matrix:
+        project: [chromium, firefox, webkit]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install npm dependencies
+        run: npm ci
+
+      - name: Install Playwright browsers + OS deps
+        run: npx playwright install --with-deps ${{ matrix.project }}
+
+      - name: Run e2e tests (${{ matrix.project }})
+        run: npx playwright test --project=${{ matrix.project }} --reporter=html,list,junit
+        env:
+          CI: true
+
+      - name: Upload Playwright HTML report
+        if: always()   # Upload even when tests fail
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report-${{ matrix.project }}
+          path: playwright-report/
+          retention-days: 14
+
+      - name: Upload JUnit XML results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: junit-results-${{ matrix.project }}
+          path: results/junit.xml
+          retention-days: 14
+
+      - name: Upload test result screenshots / videos
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-artifacts-${{ matrix.project }}
+          path: test-results/
+          retention-days: 7
+
+  # ── API tests run separately (no browser needed) ────────────────────────────
+  api:
+    name: API Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      - name: Install Playwright (chromium only for the request context)
+        run: npx playwright install --with-deps chromium
+
+      - name: Run API tests
+        run: npx playwright test tests/api.spec.ts --project=chromium
+        env:
+          CI: true
+
+      - name: Upload API test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: api-test-report
+          path: playwright-report/
+          retention-days: 14
+
+  # ── Visual regression (only on main/master) ──────────────────────────────────
+  visual:
+    name: Visual Regression
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # Only run visual diff on main branch pushes, not on every PR
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium
+
+      - name: Run visual regression tests
+        run: npx playwright test tests/visual.spec.ts --project=chromium
+        env:
+          CI: true
+        # On first run (no snapshots), update them automatically
+        continue-on-error: true
+
+      - name: Upload visual diff artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-regression-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 30

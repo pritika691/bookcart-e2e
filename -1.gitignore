@@ -1,0 +1,8 @@
+node_modules/
+/test-results/
+/playwright-report/
+/results/
+/blob-report/
+/playwright/.cache/
+fixtures/auth.json
+*.snap
